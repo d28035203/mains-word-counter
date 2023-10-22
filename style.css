@@ -1,0 +1,11 @@
+body {
+  font-family: Georgia, serif;
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+textarea { width: 100%; font-size: 1rem; padding: 0.75rem; }
+#stats { font-size: 1.4rem; margin-top: 0.75rem; }
+#hint { color: #555; margin-top: 0.5rem; }
+.over { color: #b00020; }
+.ok { color: #0a7a2f; }
