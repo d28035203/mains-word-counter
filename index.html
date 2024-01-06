@@ -2,14 +2,61 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Mains Word Counter</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Word Weigh</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #e8e8e8; background: #121212; }
+    body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-weight: 600; letter-spacing: -0.02em; }
+    textarea {
+      width: 100%; min-height: 220px; box-sizing: border-box;
+      background: #1c1c1c; color: #f2f2f2; border: 1px solid #333;
+      border-radius: 8px; padding: 0.9rem; font-size: 1rem; line-height: 1.5;
+    }
+    .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+    .card { background: #1c1c1c; border: 1px solid #333; border-radius: 8px; padding: 0.75rem 1rem; min-width: 7rem; }
+    .card b { display: block; font-size: 1.4rem; }
+    .targets { color: #aaa; font-size: 0.95rem; }
+    .ok { color: #7dcea0; }
+    .soft { color: #f0c674; }
+  </style>
 </head>
 <body>
-  <h1>Mains Word Counter</h1>
-  <textarea id="ans" rows="12" placeholder="Paste your answer here…"></textarea>
-  <div id="stats">0 words</div>
-  <div id="hint"></div>
-  <script src="count.js"></script>
+  <h1>Word Weigh</h1>
+  <p class="targets">Soft targets: ~150 (short answer) · ~250 (paragraph). Counts update as you type.</p>
+  <textarea id="t" placeholder="Paste or type here…"></textarea>
+  <div class="stats">
+    <div class="card"><span>Words</span><b id="words">0</b></div>
+    <div class="card"><span>Chars</span><b id="chars">0</b></div>
+    <div class="card"><span>Sentences</span><b id="sents">0</b></div>
+    <div class="card"><span>Target</span><b id="target" class="soft">—</b></div>
+  </div>
+  <script>
+    const el = document.getElementById('t');
+    function words(s) {
+      const m = s.trim().match(/\S+/g);
+      return m ? m.length : 0;
+    }
+    function sentences(s) {
+      const m = s.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+      if (!s.trim()) return 0;
+      return m ? m.filter(x => x.trim()).length : 0;
+    }
+    function tick() {
+      const s = el.value;
+      const w = words(s);
+      document.getElementById('words').textContent = w;
+      document.getElementById('chars').textContent = s.length;
+      document.getElementById('sents').textContent = sentences(s);
+      const t = document.getElementById('target');
+      if (w === 0) { t.textContent = '—'; t.className = 'soft'; }
+      else if (w >= 140 && w <= 170) { t.textContent = '~150 hit'; t.className = 'ok'; }
+      else if (w >= 230 && w <= 280) { t.textContent = '~250 hit'; t.className = 'ok'; }
+      else if (w < 140) { t.textContent = 'under 150'; t.className = 'soft'; }
+      else { t.textContent = 'over 150'; t.className = 'soft'; }
+    }
+    el.addEventListener('input', tick);
+    tick();
+  </script>
 </body>
 </html>
