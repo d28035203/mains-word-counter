@@ -1,7 +1,7 @@
-# Mains Word Counter
+# Word Weigh
 
-Paste a practice answer. See **word count** against 150 / 250 targets.
+Paste text, get a live word count with soft targets (~150 / ~250).
 
-Open `index.html`. No server. No judgment (the number judges you).
+Open `index.html`.
 
-MIT · 2023–2024
+MIT · practice project

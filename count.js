@@ -1,5 +1,5 @@
 /**
- * count.js — mains practice word counter
+ * count.js — writing practice word counter
  */
 (function () {
   var ta = document.getElementById("ans");
